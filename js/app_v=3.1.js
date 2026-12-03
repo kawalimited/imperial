@@ -114,7 +114,7 @@ function setupEventListeners() {
  * Mendukung URL langsung: #store, #sc-free, #komunitas
  * Sinkron dengan Desktop Top Nav & Mobile Bottom Nav
  */
-const VALID_VIEWS = ['store', 'sc-free', 'komunitas'];
+const VALID_VIEWS = ['store', 'list-kits', 'komunitas'];
 
 function initRouter() {
   // 1. Tangani klik desktop navigation
