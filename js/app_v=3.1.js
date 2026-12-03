@@ -10,7 +10,6 @@ let currentSearch = '';
 
 document.addEventListener('DOMContentLoaded', async () => {
   await loadAppData();
-  initRouter();
   setupEventListeners();
   renderProducts();
   setupScrollEffects();
