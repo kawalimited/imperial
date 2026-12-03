@@ -1,0 +1,185 @@
+[
+  {
+    "id": "kits-premium",
+    "name": "KITS PREMIUM",
+    "subtitle": "Kits premium berisi tools, armor, resource dll.",
+    "category": "kits",
+    "categoryLabel": "KITS · PRODUCT",
+    "categoryType": "do",
+    "status": "ready",
+    "icon": "code",
+    "preview_url": "https://files.catbox.moe/wzbnqa.jpg",
+    "variants": [
+      {
+        "id": "kits-kroco",
+        "name": "KROCO",
+        "price": 10000,
+        "priceFormatted": "Rp 10.000",
+        "period": "Item",
+        "benefits": [
+          "Diamond Tools",
+          "Diamond Armor",
+          "Bow",
+          "Rod",
+          "Xp Bottle 1 stack",
+          "Ender Pearl 16",
+          "Golden Carrot 2 Stack",
+          "Golden Apple 32",
+          "Beef 1 stack",
+          "Diamond 20",
+          "Iron 32",
+          "No Enchant"
+        ]
+      },
+      {
+        "id": "kits-kriminal",
+        "name": "KRIMINAL",
+        "price": 25000,
+        "priceFormatted": "Rp 25.000",
+        "period": "Item",
+        "benefits": [
+          "Diamond Armor",
+          "Helmet Netherite",
+          "Mix Tools Netherite & Diamond",
+          "Bow",
+          "Rod",
+          "Full Enchant",
+          "Xp Bottle 2 Stack",
+          "Ender Pearl 32",
+          "Golden Carrot 3 Stack",
+          "Golden Apple 1 Stack"
+        ]
+      },
+      {
+        "id": "kits-master",
+        "name": "MASTER",
+        "price": 50000,
+        "priceFormatted": "Rp 50.000",
+        "period": "Item",
+        "badge": "BEST SELLER",
+        "benefits": [
+          "Diamond Armor",
+          "Chestplate Netherite",
+          "Mix Tools Netherite & Diamond",
+          "Sword Netherite",
+          "Spear Diamond",
+          "Trident",
+          "Bow",
+          "Rod",
+          "Full Enchant",
+          "Crystal 10",
+          "Anchor 8",
+          "Glowstone 32",
+          "Totem 1",
+          "Enchanted Golden Apple 1",
+          "Golden Apple 1 Stack",
+          "Golden Carrot 1 Stack",
+          "Xp Bottle 1 Stack",
+          "Book Enchant Protection 2",
+          "Book Enchant Unbreaking 2",
+          "Obsidian 15",
+          "Diamond 32",
+          "Iron 1 Stack"
+        ]
+      },
+      {
+        "id": "kits-dewa",
+        "name": "DEWA",
+        "price": 75000,
+        "priceFormatted": "Rp 75.000",
+        "period": "Item",
+        "benefits": [
+          "Mix Armor Netherite & Diamond",
+          "Tools Netherite",
+          "Pickaxe Diamond 2",
+          "Spear Diamond",
+          "Trident",
+          "Bow",
+          "Rod",
+          "Full Enchant",
+          "Crystal 20",
+          "Anchor 15",
+          "Glowstone 64",
+          "Totem 2",
+          "Enchanted Golden Apple 3",
+          "Golden Apple 96",
+          "Xp Bottle 1 Stack",
+          "Book Enchant Protection 2",
+          "Book Enchant Unbreaking 1",
+          "Obsidian 32",
+          "Diamond 64",
+          "Potion Off Strength 9",
+          "Potion Off Water Breathing 9",
+          "Potion Off Healing 5",
+          "Potion Off Invisibility 3"
+        ]
+      },
+      {
+        "id": "kits-imperial",
+        "name": "IMPERIAL",
+        "price": 100000,
+        "priceFormatted": "Rp 100.000",
+        "period": "Item",
+        "benefits": [
+          "Armor Netherite",
+          "Tools Netherite",
+          "Spear Diamond",
+          "Trident",
+          "Bow",
+          "Rod",
+          "Full Enchant",
+          "Crystal 32",
+          "Anchor 20",
+          "Glowstone 64",
+          "Totem 4",
+          "Enchanted Golden Apple 5",
+          "Golden Apple 2 Stack",
+          "Golden Carrot 1 Stack",
+          "Xp Bottle 1 Stack",
+          "Book Enchant Protection 2",
+          "Book Enchant Unbreaking 2",
+          "Obsidian 64",
+          "Diamond Block 26",
+          "Smithing Template 5",
+          "Potion Off Strength 7",
+          "Potion Off Speed 7",
+          "Potion Off Healing 2",
+          "Potion Off Invisibility 7"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-product",
+    "name": "ITEM RESOURCE",
+    "subtitle": "Item resource cocok untuk anda yang males grinding.",
+    "category": "item",
+    "categoryLabel": "ITEM · RESOURCE",
+    "categoryType": "script",
+    "status": "ready",
+    "icon": "code",
+    "variants": [
+      {
+        "id": "item-custom",
+        "name": "Custom Item",
+        "price": 5000,
+        "priceFormatted": "Rp 5.000-20.000",
+        "period": "Item",
+        "benefits": [
+          "Request Mau Item Apa Ke Owner"
+        ]
+      },
+      {
+        "id": "item-totem",
+        "name": "Totem",
+        "price": 2500,
+        "priceFormatted": "Rp 2.500",
+        "period": "Item",
+        "badge": "BEST SELLER",
+        "benefits": [
+          "Free Reff Jika Server RollBack"
+        ]
+      }
+    ]
+  }
+]

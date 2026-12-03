@@ -1,0 +1,32 @@
+{
+  "storeName": "IMPERIAL STORE",
+  "tagline": "DIGITAL PRODUCTS · HOSTING · BOT SERVICES",
+  "slogan": "Solusi Digital untuk Panel, Bot & Server.",
+  "logo": "assets/images/logo.jpeg",
+  "contact": {
+    "whatsapp": "6287830648502",
+    "telegramUsername": "ikybau",
+    "telegramUrl": "https://t.me/ikybau"
+  },
+  "trustBadges": [
+    {
+      "icon": "clock",
+      "title": "Order Instan",
+      "desc": "Tanpa Registrasi"
+    },
+    {
+      "icon": "shield-check",
+      "title": "100% Aman",
+      "desc": "& Terpercaya"
+    },
+    {
+      "icon": "message-circle",
+      "title": "Support",
+      "desc": "Via WhatsApp"
+    }
+  ],
+  "paymentMethods": [
+    "QRIS (All Payment)",
+    "DANA"
+  ]
+}
