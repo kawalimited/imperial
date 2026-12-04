@@ -526,7 +526,7 @@ kitsPreviewSlides.forEach((slide, index) => {
   const tab = document.createElement('button');
   tab.type = 'button';
   tab.textContent =
-    `${String(index + 1).padStart(2, '0')} ${slide.tab || slide.title}`;
+    `${slide.tab || slide.title}`;
 
   tab.addEventListener('click', () => {
     kitsPreviewIndex = index;
