@@ -414,17 +414,209 @@ function createProductCard(product, index = 0) {
   });
   card.appendChild(orderBtn);
 
-  // Tambahkan tombol preview HANYA jika produk memiliki preview_url (atau berdasarkan ID tertentu)
-if (product.preview_url) {
-    const previewBtn = document.createElement('a');
-    previewBtn.href = product.preview_url;
+  // Tombol Preview Kits membuka popup promo, bukan pindah ke website lain.
+  if (product.preview_url) {
+    const previewBtn = document.createElement('button');
+    previewBtn.type = 'button';
     previewBtn.className = 'preview-btn';
-    previewBtn.target = '_blank';
     previewBtn.innerText = 'Preview Kits';
+    previewBtn.addEventListener('click', () => openKitsPreview(product));
     card.appendChild(previewBtn);
-}
+  }
 
   return card;
+}
+
+
+// ===== POPUP PREVIEW KITS =====
+let kitsPreviewIndex = 0;
+let kitsPreviewProduct = null;
+const kitsPreviewSlides = [
+  {
+    tab: 'KROCO',
+    badge: '10K',
+    title: 'KROCO',
+    image: 'https://files.catbox.moe/menfo4.png',
+    points: [
+      'Bergaransi 100% Item kembali',
+      'Garansi berlaku jika diesebabkan oleh server'
+    ]
+  },
+  {
+    tab: 'KRIMINAL',
+    badge: '25K',
+    title: 'KRIMINAL',
+    image: 'https://files.catbox.moe/60lquf.png',
+    points: [
+      'Bergaransi 100% Item kembali',
+      'Garansi berlaku jika diesebabkan oleh server'
+    ]
+  },
+  {
+    tab: 'MASTER',
+    badge: '50K',
+    title: 'MASTER',
+    image: 'https://files.catbox.moe/f3860u.png',
+    points: [
+      'Bergaransi 100% Item kembali',
+      'Garansi berlaku jika diesebabkan oleh server'
+    ]
+  },
+  {
+    tab: 'DEWA',
+    badge: '75K',
+    title: 'DEWA',
+    image: 'https://files.catbox.moe/f2ncas.png',
+    points: [
+      'Bergaransi 100% Item kembali',
+      'Garansi berlaku jika diesebabkan oleh server'
+    ]
+  },
+  {
+    tab: 'IMPERIAL',
+    badge: '100K',
+    title: 'IMPERIAL',
+    image: 'https://files.catbox.moe/s7dcfi.png',
+    points: [
+      'Bergaransi 100% Item kembali',
+      'Garansi berlaku jika diesebabkan oleh server'
+    ]
+  }
+];
+
+function ensureKitsPreviewModal() {
+  let overlay = document.getElementById('kits-preview-overlay');
+  if (overlay) return overlay;
+
+  overlay = document.createElement('div');
+  overlay.id = 'kits-preview-overlay';
+  overlay.className = 'kits-preview-overlay';
+  overlay.innerHTML = `
+    <section class="kits-preview-modal" role="dialog" aria-modal="true" aria-label="Preview Kits">
+      <header class="kits-preview-header">
+        <span class="kits-preview-live"><i></i></span>
+        <div class="kits-preview-header-copy">
+          <h3>List Kits Lengkap</h3>
+          <span>IMPERIAL HARDCORE · INFORMASI RESMI</span>
+        </div>
+        <button type="button" class="kits-preview-close" aria-label="Tutup popup">×</button>
+      </header>
+      <nav class="kits-preview-tabs" aria-label="Kategori popup"></nav>
+      <div class="kits-preview-content">
+        <div class="kits-preview-meta"><span class="kits-preview-badge">PROMO RILIS</span><span class="kits-preview-date">▣ 04 Des 2026</span></div>
+        <img class="kits-preview-image" alt="Gambar preview produk" />
+        <h2 class="kits-preview-title">Promo Rilis Produk</h2>
+        <div class="kits-preview-points"></div>
+        <button type="button" class="kits-preview-cta">BELI SEKARANG <span>→</span></button>
+      </div>
+      <footer class="kits-preview-navigation">
+        <button type="button" class="kits-preview-prev">‹ PREV</button>
+        <div class="kits-preview-dots" aria-label="Slide 1 dari 5"></div>
+        <span class="kits-preview-count">01 / 05</span>
+        <button type="button" class="kits-preview-next">NEXT ›</button>
+      </footer>
+    </section>`;
+  document.body.appendChild(overlay);
+
+  const tabsContainer = overlay.querySelector('.kits-preview-tabs');
+const dotsContainer = overlay.querySelector('.kits-preview-dots');
+
+kitsPreviewSlides.forEach((slide, index) => {
+  // Buat tombol tab
+  const tab = document.createElement('button');
+  tab.type = 'button';
+  tab.textContent =
+    `${String(index + 1).padStart(2, '0')} ${slide.tab || slide.title}`;
+
+  tab.addEventListener('click', () => {
+    kitsPreviewIndex = index;
+    renderKitsPreviewSlide();
+  });
+
+  tabsContainer.appendChild(tab);
+
+  // Buat titik navigasi
+  const dot = document.createElement('i');
+  dotsContainer.appendChild(dot);
+});
+
+// Sesuaikan jumlah kolom dengan jumlah slide
+tabsContainer.style.gridTemplateColumns =
+  `repeat(${kitsPreviewSlides.length}, minmax(0, 1fr))`;
+
+  const close = () => {
+    overlay.classList.remove('active');
+    document.body.classList.remove('kits-preview-open');
+  };
+  overlay.querySelector('.kits-preview-close').addEventListener('click', close);
+  overlay.addEventListener('click', event => { if (event.target === overlay) close(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
+  overlay.querySelector('.kits-preview-prev').addEventListener('click', () => {
+    kitsPreviewIndex = (kitsPreviewIndex + kitsPreviewSlides.length - 1) % kitsPreviewSlides.length;
+    renderKitsPreviewSlide();
+  });
+  overlay.querySelector('.kits-preview-next').addEventListener('click', () => {
+    kitsPreviewIndex = (kitsPreviewIndex + 1) % kitsPreviewSlides.length;
+    renderKitsPreviewSlide();
+  });
+  overlay.querySelector('.kits-preview-cta').addEventListener('click', () => {
+    if (kitsPreviewProduct) openModalCheckout(kitsPreviewProduct, kitsPreviewProduct.variants && kitsPreviewProduct.variants[0] ? kitsPreviewProduct.variants[0].id : null);
+    close();
+  });
+  return overlay;
+}
+
+function openKitsPreview(product) {
+  kitsPreviewProduct = product;
+  kitsPreviewIndex = 0;
+  ensureKitsPreviewModal();
+  renderKitsPreviewSlide();
+  const overlay = document.getElementById('kits-preview-overlay');
+  overlay.classList.add('active');
+  document.body.classList.add('kits-preview-open');
+}
+
+function renderKitsPreviewSlide() {
+  const overlay = document.getElementById('kits-preview-overlay');
+  if (!overlay) return;
+  const slide = kitsPreviewSlides[kitsPreviewIndex];
+  const image = overlay.querySelector('.kits-preview-image');
+  image.classList.remove('image-enter');
+void image.offsetWidth;
+image.classList.add('image-enter');
+  const fallbackImage =
+  kitsPreviewProduct && kitsPreviewProduct.preview_url
+    ? kitsPreviewProduct.preview_url
+    : '';
+const imageUrl = slide.image || fallbackImage;
+
+// Jika URL gambar slide gagal, gunakan gambar preview produk
+image.onerror = () => {
+  image.onerror = null;
+
+  if (fallbackImage && image.src !== fallbackImage) {
+    image.src = fallbackImage;
+  } else {
+    image.removeAttribute('src');
+  }
+};
+
+image.src = imageUrl || '';
+  image.alt = (kitsPreviewProduct && kitsPreviewProduct.name ? kitsPreviewProduct.name : 'Produk') + ' preview';
+  overlay.querySelector('.kits-preview-badge').textContent = slide.badge;
+  overlay.querySelector('.kits-preview-title').textContent = slide.title;
+  const points = overlay.querySelector('.kits-preview-points');
+  points.innerHTML = '';
+  slide.points.forEach(text => {
+    const item = document.createElement('div');
+    item.className = 'kits-preview-point';
+    item.textContent = text;
+    points.appendChild(item);
+  });
+  overlay.querySelector('.kits-preview-count').textContent = `${String(kitsPreviewIndex + 1).padStart(2, '0')} / ${String(kitsPreviewSlides.length).padStart(2, '0')}`;
+  overlay.querySelector('.kits-preview-dots').setAttribute('aria-label', `Slide ${kitsPreviewIndex + 1} dari ${kitsPreviewSlides.length}`);
+  overlay.querySelectorAll('.kits-preview-dots i').forEach((dot, index) => dot.classList.toggle('active', index === kitsPreviewIndex));
+  overlay.querySelectorAll('.kits-preview-tabs button').forEach((tab, index) => tab.classList.toggle('active', index === kitsPreviewIndex));
 }
 
 function renderFeatureBox(boxElement, variant) {
