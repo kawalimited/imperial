@@ -436,7 +436,7 @@ const kitsPreviewSlides = [
     tab: 'KROCO',
     badge: '10K',
     title: 'KROCO',
-    image: 'https://files.catbox.moe/menfo4.png',
+    image: 'https://files.catbox.moe/h8zurs.jpg',
     points: [
       'Bergaransi 100% Item kembali',
       'Garansi berlaku jika diesebabkan oleh server'
@@ -446,7 +446,7 @@ const kitsPreviewSlides = [
     tab: 'KRIMINAL',
     badge: '25K',
     title: 'KRIMINAL',
-    image: 'https://files.catbox.moe/60lquf.png',
+    image: 'https://files.catbox.moe/68yrlm.jpg',
     points: [
       'Bergaransi 100% Item kembali',
       'Garansi berlaku jika diesebabkan oleh server'
@@ -456,7 +456,7 @@ const kitsPreviewSlides = [
     tab: 'MASTER',
     badge: '50K',
     title: 'MASTER',
-    image: 'https://files.catbox.moe/f3860u.png',
+    image: 'https://files.catbox.moe/wbf8t8.jpg',
     points: [
       'Bergaransi 100% Item kembali',
       'Garansi berlaku jika diesebabkan oleh server'
@@ -466,7 +466,7 @@ const kitsPreviewSlides = [
     tab: 'DEWA',
     badge: '75K',
     title: 'DEWA',
-    image: 'https://files.catbox.moe/f2ncas.png',
+    image: 'https://files.catbox.moe/w83c4t.jpg',
     points: [
       'Bergaransi 100% Item kembali',
       'Garansi berlaku jika diesebabkan oleh server'
@@ -476,7 +476,7 @@ const kitsPreviewSlides = [
     tab: 'IMPERIAL',
     badge: '100K',
     title: 'IMPERIAL',
-    image: 'https://files.catbox.moe/s7dcfi.png',
+    image: 'https://files.catbox.moe/xl8mp0.jpg',
     points: [
       'Bergaransi 100% Item kembali',
       'Garansi berlaku jika diesebabkan oleh server'
